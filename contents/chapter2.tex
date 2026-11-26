@@ -1,0 +1,95 @@
+% ==================== 第2章（写作示例：全要素示范） ====================
+\chapter{相关算法分析与排版示例}
+
+本章开头写一段简短的“本章导言”，概括本章围绕哪些核心算法、理论模型或系统模块展开分析（优秀样例第 2--6 章章首均包含本章导言段）。下面依次给出\textbf{单张插图、并排对比子图、标准三线表、编号公式、核心代码块、分点列表及本章小结}的标准写法示例，写作时直接套用并替换内容即可。
+
+\section{插图与并排子图示例}
+
+\subsection{单张插图写法}
+
+将 PNG 或 JPG 格式的图片放入 \texttt{figures/} 文件夹（请勿使用 PDF 格式图片，以免导出 Word 时丢失），正文中通过 \verb|\ref| 交叉引用，如图~\ref{fig:single} 所示。
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.72\textwidth]{example_single.png}
+  \caption{××××算法整体流程示意图}
+  \label{fig:single}
+\end{figure}
+
+\subsection{并排对比子图写法}
+
+当需要左右并排展示改进前后效果或不同场景对比时（如优秀样例图 3.5、图 4.3、图 4.4），使用 \texttt{subfigure} 环境。PDF 中自动渲染小五号居中子图注，导出 Word 时流水线会自动转换为\textbf{无边框居中表格}排布，效果如图~\ref{fig:compare} 所示（其中图~\ref{fig:sub_a} 为基线结果，图~\ref{fig:sub_b} 为改进结果）。
+
+\begin{figure}[htbp]
+  \centering
+  \begin{subfigure}[b]{0.46\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{example_sub_a.png}
+    \caption{基于基线方法的检测结果}
+    \label{fig:sub_a}
+  \end{subfigure}
+  \hfill
+  \begin{subfigure}[b]{0.46\textwidth}
+    \centering
+    \includegraphics[width=\textwidth]{example_sub_b.png}
+    \caption{基于本文改进方法的检测结果}
+    \label{fig:sub_b}
+  \end{subfigure}
+  \caption{不同候选框筛选方式效果对比}
+  \label{fig:compare}
+\end{figure}
+
+\section{标准三线表示例}
+
+优秀样例中的数据对比表（表 6.1--6.3）均采用\textbf{学术三线表}：表题在表上方（五号黑体加粗居中，段前 1 行），顶底线 1.5 磅、栏目线 0.5 磅、无竖线，表内文字自动设为五号字（10.5pt）。正文中通过表~\ref{tab:metrics} 引用。
+
+\begin{table}[htbp]
+  \centering
+  \caption{改进前后多目标跟踪评价指标对比}
+  \label{tab:metrics}
+  \begin{tabular}{lcccccc}
+    \toprule
+    数据集序列 & MOTA & MOTP & IDF1 & MT & ML & IDSW \\
+    \midrule
+    MOT16-02（基线） & 29.1 & 78.5 & 37.4 & 30 & 307 & 239 \\
+    MOT16-02（改进） & 30.7 & 77.0 & 39.2 & 45 & 20  & 140 \\
+    MOT16-04（基线） & 45.3 & 80.2 & 47.1 & 9  & 13  & 93  \\
+    MOT16-04（改进） & 58.9 & 82.9 & 66.7 & 46 & 33  & 53  \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\section{数学公式与代码块示例}
+
+\subsection{数学公式写法}
+
+行内公式用 \verb|$...$| 包裹，如状态转移关系 $x_{k|k-1} = F_k x_{k-1|k-1}$；独立编号公式使用 \texttt{equation} 环境，自动按章编号为 \texttt{(章.序)}，导出 Word 后自动转为原生可编辑公式（OMML）：
+
+\begin{equation}
+  \hat{x}_{k|k-1} = F_k \hat{x}_{k-1|k-1}
+  \label{eq:kf_state}
+\end{equation}
+
+\begin{equation}
+  P_{k|k-1} = F_k P_{k-1|k-1} F_k^{\mathrm{T}} + Q_k
+  \label{eq:kf_cov}
+\end{equation}
+
+正文中通过 \verb|\eqref| 引用，如式~\eqref{eq:kf_state} 和式~\eqref{eq:kf_cov} 给出了卡尔曼滤波预测阶段的先验状态估计与协方差更新方程。
+
+\subsection{核心代码块写法}
+
+在“算法设计与实现”“算法改进”章节展示核心代码时，使用 \texttt{lstlisting} 环境。模板已按优秀样例自动配置为\textbf{五号字（10.5pt）、单倍行距、左对齐无首行缩进}，支持中文注释并自动换行：
+
+\begin{lstlisting}[language=Python]
+def min_cost_matching(distance_metric, max_distance, tracks, detections):
+    # 计算检测框与轨迹框之间的代价矩阵
+    cost_matrix = distance_metric(tracks, detections)
+    cost_matrix[cost_matrix > max_distance] = max_distance + 1e-5
+    row_indices, col_indices = linear_assignment(cost_matrix)
+    return row_indices, col_indices
+\end{lstlisting}
+
+\section{本章小结}
+
+本章对论文所涉及的核心算法原理进行了分析，并完整演示了插图、并排子图、三线表、数学公式、代码块及分点列表的排版写法。除第 1 章绪论外，主体各章末尾均应保留“本章小结”一节，用于承上启下。

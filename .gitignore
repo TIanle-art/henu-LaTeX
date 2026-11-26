@@ -1,0 +1,32 @@
+# Compiled outputs & LaTeX build intermediates
+main.pdf
+论文Word版.docx
+*.aux
+*.log
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.synctex*
+*.fdb_latexmk
+*.fls
+*.xdv
+
+# Word pipeline temporary artifacts
+build_tex/
+build_fix.docx
+build_raw.docx
+*.tmp.docx
+~$*.docx
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# OS files
+.DS_Store
+Thumbs.db

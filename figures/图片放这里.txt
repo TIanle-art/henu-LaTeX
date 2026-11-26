@@ -1,0 +1,1 @@
+把论文插图（请使用 PNG 或 JPG 格式，勿用 PDF 格式以免转 Word 丢失）放到本文件夹，正文用 \includegraphics{文件名} 引用。

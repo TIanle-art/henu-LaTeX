@@ -1,0 +1,253 @@
+% !TeX program = xelatex
+% ============================================================
+% 河南大学本科毕业论文（设计）LaTeX 模板
+% 版式依据《河南大学软件学院毕业论文排版格式（27届）》及优秀论文样例逐项设置：
+%   A4 纵向；上 2.8cm / 下 2.2cm / 左 3.0cm / 右 2.0cm
+%   页眉距边界 1.8cm，页脚距边界 1.4cm
+%   正文：宋体/Times 小四(12pt)，1.5 倍行距（按 Word 网格 16.3pt×1.5≈24.45pt 基线），
+%         首行缩进 2 字符，两端对齐，关闭孤行控制
+%   章标题：黑体 16pt 加粗居中，段前段后 1 行(16.3pt)，章序号与章名间空两格
+%   节标题：黑体 15pt 加粗；小节标题：黑体 14pt 加粗，段前段后 0.5 行(8.15pt)
+%   ABSTRACT 标题：Times 22pt 加粗居中（见 contents/abstract.tex）
+%   正文页眉：“河南大学本科毕业论文（设计）” 宋体/Times 12pt(小四) 居中 + 0.75pt 横线
+%   目录：条目五号(10.5pt)，一级黑体、二三级宋体，点线前导符，收录 3 级
+%   插图：图题宋体五号居中（图下方）；并排子图题宋体小五(9pt)居中 (a) (b)
+%   表格：学术三线表（顶底线 1.5pt、栏目线 0.5pt），表题黑体五号加粗居中（表上方，段前 1 行），表内五号
+%   公式：居中排版，按章右对齐编号 (章.序)
+%   代码块：五号(10.5pt)，单倍行距，左对齐无缩进，支持中文注释与自动换行
+%   分点列表：小四(12pt)，1.5 倍行距，紧凑无额外段间距
+%   参考文献：小四(12pt)，1.5 倍行距，左对齐无首行缩进，GB/T 7714 顺序编码
+%   页码：摘要/ABSTRACT 大写罗马页码(I, II...)，正文阿拉伯页码从 1 起；封面、目录无页眉页码
+% 编译：XeLaTeX（Overleaf 与本地 MiKTeX/TeX Live 均可）
+% ============================================================
+\documentclass[UTF8, zihao=-4, fontset=none, openany, oneside]{ctexbook}
+
+% ------------------------------------------------------------
+% 字体自动适配（任何电脑 / Overleaf 直接编译，无需改配置）：
+%   检测到宋体（Windows 中文版）→ 宋体/黑体/楷体/仿宋 + Times New Roman；
+%   否则（macOS / Linux / Overleaf）→ 自动回退 Fandol + TeX Gyre Termes。
+% ------------------------------------------------------------
+\IfFontExistsTF{SimSun}{%
+  \setCJKmainfont{SimSun}[BoldFont=SimHei, ItalicFont=KaiTi]
+  \setCJKsansfont{SimHei}
+  \setCJKmonofont{FangSong}
+  \setCJKfamilyfont{zhsong}{SimSun}
+  \setCJKfamilyfont{zhhei}{SimHei}
+  \setCJKfamilyfont{zhkai}{KaiTi}
+  \setCJKfamilyfont{zhfs}{FangSong}
+}{%
+  \setCJKmainfont{FandolSong}[BoldFont=FandolHei, ItalicFont=FandolKai]
+  \setCJKsansfont{FandolHei}
+  \setCJKmonofont{FandolFang}
+  \setCJKfamilyfont{zhsong}{FandolSong}
+  \setCJKfamilyfont{zhhei}{FandolHei}
+  \setCJKfamilyfont{zhkai}{FandolKai}
+  \setCJKfamilyfont{zhfs}{FandolFang}
+}
+\providecommand\songti{\CJKfamily{zhsong}}
+\providecommand\heiti{\CJKfamily{zhhei}}
+\providecommand\kaishu{\CJKfamily{zhkai}}
+\providecommand\fangsong{\CJKfamily{zhfs}}
+\IfFontExistsTF{Times New Roman}{%
+  \setmainfont{Times New Roman}%
+}{%
+  \setmainfont{TeX Gyre Termes}%
+}
+
+% ---------- 页面几何（对应 Word 页面设置） ----------
+\usepackage[a4paper, top=2.8cm, bottom=2.2cm, left=3cm, right=2cm,
+            headheight=14.5pt, headsep=0.49cm, footskip=0.73cm]{geometry}
+
+% ---------- 行距与缩进 ----------
+\usepackage{setspace}
+\setstretch{1.686}              % 对应 Word 16.3pt 网格 × 1.5 倍行距 ≈ 24.45pt 基线
+\ctexset{autoindent=2\ccwd}     % 首行缩进 2 字符
+\raggedbottom
+\clubpenalty=0 \widowpenalty=0  % 关闭孤行控制（与 Word 样例一致）
+
+% ---------- 各级标题格式 ----------
+\ctexset{
+  chapter = {
+    name        = {第,章},
+    number      = \arabic{chapter},
+    format      = \centering\heiti\bfseries\zihao{3},   % 黑体 16pt 加粗居中
+    aftername   = \qquad,       % 章序号与章名间空两格
+    beforeskip  = 16.3pt,       % 段前 1 行
+    afterskip   = 16.3pt,       % 段后 1 行
+    fixskip     = true,
+  },
+  section = {
+    format      = \heiti\bfseries\zihao{-3},            % 黑体 15pt 加粗
+    aftername   = \enspace,
+    beforeskip  = 8.15pt,       % 段前 0.5 行
+    afterskip   = 8.15pt,
+  },
+  subsection = {
+    format      = \heiti\bfseries\zihao{4},             % 黑体 14pt 加粗
+    aftername   = \enspace,
+    beforeskip  = 8.15pt,
+    afterskip   = 8.15pt,
+  },
+}
+
+% ---------- 页眉页脚 ----------
+\usepackage{fancyhdr}
+\fancypagestyle{body}{
+  \fancyhf{}
+  \fancyhead[C]{\fontsize{12pt}{14.5pt}\selectfont\songti 河南大学本科毕业论文（设计）}
+  \fancyfoot[C]{\zihao{-5}\thepage}
+  \renewcommand{\headrulewidth}{0.75pt}
+}
+\fancypagestyle{front}{
+  \fancyhf{}
+  \fancyfoot[C]{\zihao{-5}\thepage}
+  \renewcommand{\headrulewidth}{0pt}
+}
+\ctexset{chapter/pagestyle=body}
+
+% ---------- 目录样式：条目五号，一级黑体、二三级宋体，点线引导 ----------
+\usepackage{tocloft}
+\renewcommand{\contentsname}{目\quad 录}
+\renewcommand{\cftchapfont}{\zihao{5}\heiti}
+\renewcommand{\cftchappagefont}{\zihao{5}\heiti}
+\renewcommand{\cftsecfont}{\zihao{5}\songti}
+\renewcommand{\cftsecpagefont}{\zihao{5}}
+\renewcommand{\cftsubsecfont}{\zihao{5}\songti}
+\renewcommand{\cftsubsecpagefont}{\zihao{5}}
+\renewcommand{\cftchapleader}{\cftdotfill{\cftdotsep}}
+\setlength{\cftsecindent}{2\ccwd}
+\setlength{\cftsubsecindent}{4\ccwd}
+\setlength{\cftbeforechapskip}{2pt}
+\renewcommand{\cfttoctitlefont}{\hfill\heiti\bfseries\zihao{3}}
+\renewcommand{\cftaftertoctitle}{\hfill\null}
+\setlength{\cftbeforetoctitleskip}{16.3pt}
+\setlength{\cftaftertoctitleskip}{16.3pt}
+
+% ---------- 图、子图、三线表、公式 ----------
+\usepackage{amsmath, amssymb}
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}
+\usepackage{etoolbox}
+% 标准学术三线表线宽：顶底线 1.5pt，栏目线 0.5pt；表内文字五号(10.5pt)
+\setlength{\heavyrulewidth}{1.5pt}
+\setlength{\lightrulewidth}{0.5pt}
+\AtBeginEnvironment{tabular}{\zihao{5}\renewcommand{\arraystretch}{1.25}}
+
+\usepackage{caption}
+\usepackage{subcaption}
+\DeclareCaptionFont{wuhao}{\fontsize{10.5pt}{13pt}\selectfont\songti}
+\DeclareCaptionFont{wuhaohei}{\fontsize{10.5pt}{13pt}\selectfont\heiti\bfseries}
+\DeclareCaptionFont{xiaowu}{\fontsize{9pt}{11pt}\selectfont\songti}
+\captionsetup{labelsep=space}
+\captionsetup[figure]{font=wuhao, position=below, skip=6pt}
+\captionsetup[subfigure]{font=xiaowu, labelformat=parens, labelsep=space, position=below, skip=4pt}
+\captionsetup[table]{font=wuhaohei, position=above, aboveskip=16.3pt, belowskip=6pt}
+
+% ---------- 分点列表（与正文行距一致，无额外段间距） ----------
+\usepackage{enumitem}
+\setlist[enumerate]{nosep, leftmargin=2\ccwd, labelsep=0.5em, label=\arabic*.}
+\setlist[itemize]{nosep, leftmargin=2\ccwd, labelsep=0.5em}
+
+% ---------- 代码块（五号 10.5pt，单倍行距，左对齐无缩进，支持中英文混排） ----------
+\usepackage{listings}
+\makeatletter
+\def\lst@lettertrue{\let\lst@ifletter\iffalse} % 避免 XeLaTeX 下英文紧邻中文注释时乱序
+\makeatother
+\lstset{
+  basicstyle=\fontsize{10.5pt}{13pt}\selectfont\rmfamily\songti,
+  columns=flexible,
+  keepspaces=true,
+  breaklines=true,
+  breakatwhitespace=false,
+  showstringspaces=false,
+  extendedchars=false,
+  tabsize=4,
+  xleftmargin=0pt,
+  aboveskip=6pt,
+  belowskip=6pt
+}
+
+% ---------- 参考文献列表（小四、1.5倍行距、左对齐无首行与悬挂缩进） ----------
+\makeatletter
+\renewenvironment{thebibliography}[1]{%
+  \chapter*{\bibname}%
+  \@mkboth{\MakeUppercase\bibname}{\MakeUppercase\bibname}%
+  \list{\@biblabel{\@arabic\c@enumiv}}{%
+    \settowidth\labelwidth{\@biblabel{#1}}%
+    \leftmargin=0pt
+    \labelsep=0.25em
+    \itemindent=\dimexpr\labelwidth+\labelsep\relax
+    \itemsep=0pt
+    \parsep=0pt
+    \topsep=0pt
+    \partopsep=0pt
+    \usecounter{enumiv}%
+    \let\p@enumiv\@empty
+    \renewcommand\theenumiv{\@arabic\c@enumiv}%
+    \renewcommand*\makelabel[1]{##1\hfil}%
+  }%
+  \sloppy
+  \clubpenalty4000
+  \@clubpenalty\clubpenalty
+  \widowpenalty4000%
+  \sfcode`\.\@m
+}{%
+  \def\@noitemerr{\@latex@warning{Empty `thebibliography' environment}}%
+  \endlist
+}
+\makeatother
+
+\usepackage[hidelinks]{hyperref}
+
+% ---------- 关键词、上标引用与无编号章命令 ----------
+\newcommand{\keywords}[1]{\par\vspace{12pt}{\heiti\zihao{4}\bfseries 关键词：}#1\par}
+\newcommand{\keywordsen}[1]{\par\vspace{12pt}{\zihao{4}\bfseries Keywords:~}#1\par}
+\newcommand{\upcite}[1]{\textsuperscript{\cite{#1}}}
+\newcommand{\unnumberedchapter}[1]{%
+  \chapter*{#1}%
+  \addcontentsline{toc}{chapter}{#1}%
+}
+
+\begin{document}
+
+% ============================ 封 面 ============================
+\pagestyle{empty}
+\input{contents/cover}
+\clearpage
+
+% ==================== 摘要 / ABSTRACT（罗马页码） ====================
+\pagenumbering{Roman}
+\ctexset{chapter/pagestyle=front}
+\pagestyle{front}
+\input{contents/abstract}
+
+% ============================ 目 录（无页码） ============================
+\clearpage
+\ctexset{chapter/pagestyle=empty}
+\pagestyle{empty}
+{\setstretch{1.3}
+\tableofcontents
+\par}
+\thispagestyle{empty}
+\clearpage
+
+% ============================ 正 文（阿拉伯页码从 1 起） ============================
+\pagenumbering{arabic}
+\ctexset{chapter/pagestyle=body}
+\pagestyle{body}
+
+\input{contents/chapter1}
+\input{contents/chapter2}
+% 继续添加章节：复制 chapter 文件后在此 \input{contents/chapter3} ...
+
+% ============================ 结 论 ============================
+\input{contents/conclusion}
+
+% ============================ 参考文献 ============================
+\input{contents/references}
+
+% ============================ 致 谢 ============================
+\input{contents/acknowledgement}
+
+\end{document}
