@@ -1,19 +1,25 @@
 @echo off
-chcp 65001 >nul
+setlocal
 cd /d "%~dp0"
 
-echo ==================== [Part 1/2] 生成 PDF ====================
-set "XELATEX="
-where xelatex >nul 2>nul && set "XELATEX=xelatex"
-if not defined XELATEX if exist "%LOCALAPPDATA%\Programs\MiKTeX\miktex\bin\x64\xelatex.exe" set "XELATEX=%LOCALAPPDATA%\Programs\MiKTeX\miktex\bin\x64\xelatex.exe"
-if defined XELATEX (
-    "%XELATEX%" -interaction=nonstopmode main.tex
-    "%XELATEX%" -interaction=nonstopmode main.tex
-    echo 完成 PDF: main.pdf
-) else (
-    echo [WARN] 未检测到 xelatex，跳过本地 PDF 编译。
+echo ==================== [1/2] Building PDF ====================
+call "%~dp0build_pdf.bat" --nopause
+if errorlevel 1 (
+    echo [ERROR] PDF build failed.
+    if /i not "%~1"=="--nopause" pause
+    exit /b 1
 )
 
 echo.
-echo ==================== [Part 2/2] 生成 Word ====================
-call "%~dp0make_word.bat"
+echo ==================== [2/2] Building Word ===================
+call "%~dp0make_word.bat" --nopause
+if errorlevel 1 (
+    echo [ERROR] Word build failed.
+    if /i not "%~1"=="--nopause" pause
+    exit /b 1
+)
+
+echo.
+echo [OK] All builds finished: main.pdf and Word docx are ready.
+if /i not "%~1"=="--nopause" pause
+exit /b 0
